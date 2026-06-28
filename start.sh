@@ -1,6 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 
+# Исправление CRLF при запуске из git (Windows) на Bothost
+sed -i 's/\r$//' "$0" 2>/dev/null || true
+
 cd "$(dirname "$0")"
 
 echo "==> Проверка переменных окружения..."
